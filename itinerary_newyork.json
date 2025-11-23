@@ -1,0 +1,189 @@
+{
+  "constraints": {
+    "max_budget": 1800.0,
+    "max_days": 5,
+    "destination": "Newyork",
+    "start_date": "2024-11-20",
+    "preferred_activities": [
+      "Visit famous restaurants"
+    ],
+    "excluded_activities": [
+      "Visit new place"
+    ]
+  },
+  "itinerary": [
+    {
+      "day_number": 1,
+      "date": "2024-11-20",
+      "activities": [
+        {
+          "name": "5-Star Hotel",
+          "type": "accommodation",
+          "cost": 200,
+          "duration_hours": 0,
+          "location": "City Center",
+          "description": "Luxury 5-star hotel"
+        },
+        {
+          "name": "Private Car",
+          "type": "transportation",
+          "cost": 60,
+          "duration_hours": 0,
+          "location": "City",
+          "description": "Private car service"
+        },
+        {
+          "name": "Fine Dining",
+          "type": "food",
+          "cost": 100,
+          "duration_hours": 2,
+          "location": "Upscale District",
+          "description": "Fine dining experience"
+        },
+        {
+          "name": "VIP Museum Tour",
+          "type": "sightseeing",
+          "cost": 80,
+          "duration_hours": 3,
+          "location": "Museum District",
+          "description": "VIP museum experience"
+        }
+      ],
+      "total_cost": 440,
+      "total_duration_hours": 5
+    },
+    {
+      "day_number": 2,
+      "date": "2024-11-21",
+      "activities": [
+        {
+          "name": "5-Star Hotel",
+          "type": "accommodation",
+          "cost": 200,
+          "duration_hours": 0,
+          "location": "City Center",
+          "description": "Luxury 5-star hotel"
+        },
+        {
+          "name": "Private Car",
+          "type": "transportation",
+          "cost": 60,
+          "duration_hours": 0,
+          "location": "City",
+          "description": "Private car service"
+        },
+        {
+          "name": "Fine Dining",
+          "type": "food",
+          "cost": 100,
+          "duration_hours": 2,
+          "location": "Upscale District",
+          "description": "Fine dining experience"
+        },
+        {
+          "name": "VIP Museum Tour",
+          "type": "sightseeing",
+          "cost": 80,
+          "duration_hours": 3,
+          "location": "Museum District",
+          "description": "VIP museum experience"
+        }
+      ],
+      "total_cost": 440,
+      "total_duration_hours": 5
+    },
+    {
+      "day_number": 3,
+      "date": "2024-11-22",
+      "activities": [
+        {
+          "name": "5-Star Hotel",
+          "type": "accommodation",
+          "cost": 200,
+          "duration_hours": 0,
+          "location": "City Center",
+          "description": "Luxury 5-star hotel"
+        },
+        {
+          "name": "Private Car",
+          "type": "transportation",
+          "cost": 60,
+          "duration_hours": 0,
+          "location": "City",
+          "description": "Private car service"
+        },
+        {
+          "name": "Fine Dining",
+          "type": "food",
+          "cost": 100,
+          "duration_hours": 2,
+          "location": "Upscale District",
+          "description": "Fine dining experience"
+        },
+        {
+          "name": "VIP Museum Tour",
+          "type": "sightseeing",
+          "cost": 80,
+          "duration_hours": 3,
+          "location": "Museum District",
+          "description": "VIP museum experience"
+        }
+      ],
+      "total_cost": 440,
+      "total_duration_hours": 5
+    },
+    {
+      "day_number": 4,
+      "date": "2024-11-23",
+      "activities": [
+        {
+          "name": "5-Star Hotel",
+          "type": "accommodation",
+          "cost": 200,
+          "duration_hours": 0,
+          "location": "City Center",
+          "description": "Luxury 5-star hotel"
+        },
+        {
+          "name": "Private Car",
+          "type": "transportation",
+          "cost": 60,
+          "duration_hours": 0,
+          "location": "City",
+          "description": "Private car service"
+        },
+        {
+          "name": "Fine Dining",
+          "type": "food",
+          "cost": 100,
+          "duration_hours": 2,
+          "location": "Upscale District",
+          "description": "Fine dining experience"
+        },
+        {
+          "name": "VIP Museum Tour",
+          "type": "sightseeing",
+          "cost": 80,
+          "duration_hours": 3,
+          "location": "Museum District",
+          "description": "VIP museum experience"
+        }
+      ],
+      "total_cost": 440,
+      "total_duration_hours": 5
+    },
+    {
+      "day_number": 5,
+      "date": "2024-11-24",
+      "activities": [],
+      "total_cost": 0,
+      "total_duration_hours": 0
+    }
+  ],
+  "summary": {
+    "total_cost": 1760,
+    "total_days": 5,
+    "average_daily_cost": 352.0,
+    "budget_utilization": 97.77777777777777
+  }
+}

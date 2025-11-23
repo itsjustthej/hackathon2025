@@ -1,0 +1,115 @@
+{
+  "constraints": {
+    "max_budget": 1000.0,
+    "max_days": 5,
+    "destination": "Paris",
+    "start_date": "2024-06-01",
+    "preferred_activities": [
+      "sightseeing",
+      "food"
+    ],
+    "excluded_activities": []
+  },
+  "itinerary": [
+    {
+      "day_number": 1,
+      "date": "2024-06-01",
+      "activities": [
+        {
+          "name": "5-Star Hotel",
+          "type": "accommodation",
+          "cost": 200,
+          "duration_hours": 0,
+          "location": "City Center",
+          "description": "Luxury 5-star hotel"
+        },
+        {
+          "name": "Fine Dining",
+          "type": "food",
+          "cost": 100,
+          "duration_hours": 2,
+          "location": "Upscale District",
+          "description": "Fine dining experience"
+        },
+        {
+          "name": "VIP Museum Tour",
+          "type": "sightseeing",
+          "cost": 80,
+          "duration_hours": 3,
+          "location": "Museum District",
+          "description": "VIP museum experience"
+        }
+      ],
+      "total_cost": 380,
+      "total_duration_hours": 5
+    },
+    {
+      "day_number": 2,
+      "date": "2024-06-02",
+      "activities": [
+        {
+          "name": "5-Star Hotel",
+          "type": "accommodation",
+          "cost": 200,
+          "duration_hours": 0,
+          "location": "City Center",
+          "description": "Luxury 5-star hotel"
+        },
+        {
+          "name": "Fine Dining",
+          "type": "food",
+          "cost": 100,
+          "duration_hours": 2,
+          "location": "Upscale District",
+          "description": "Fine dining experience"
+        },
+        {
+          "name": "VIP Museum Tour",
+          "type": "sightseeing",
+          "cost": 80,
+          "duration_hours": 3,
+          "location": "Museum District",
+          "description": "VIP museum experience"
+        }
+      ],
+      "total_cost": 380,
+      "total_duration_hours": 5
+    },
+    {
+      "day_number": 3,
+      "date": "2024-06-03",
+      "activities": [
+        {
+          "name": "5-Star Hotel",
+          "type": "accommodation",
+          "cost": 200,
+          "duration_hours": 0,
+          "location": "City Center",
+          "description": "Luxury 5-star hotel"
+        }
+      ],
+      "total_cost": 200,
+      "total_duration_hours": 0
+    },
+    {
+      "day_number": 4,
+      "date": "2024-06-04",
+      "activities": [],
+      "total_cost": 0,
+      "total_duration_hours": 0
+    },
+    {
+      "day_number": 5,
+      "date": "2024-06-05",
+      "activities": [],
+      "total_cost": 0,
+      "total_duration_hours": 0
+    }
+  ],
+  "summary": {
+    "total_cost": 960,
+    "total_days": 5,
+    "average_daily_cost": 192.0,
+    "budget_utilization": 96.0
+  }
+}
