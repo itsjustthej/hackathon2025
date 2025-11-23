@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Intelligent Travel Planner (Converted)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@0.259.0/dist/umd/lucide.min.js"></script>
+    <style>
+      /* small helper for hidden state */
+      .hidden { display: none; }
+    </style>
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-xl p-8 mb-6">
+        <div class="flex items-center gap-3 mb-2">
+          <i data-lucide="sparkles" class="text-indigo-600" style="width:32px;height:32px"></i>
+          <h1 class="text-4xl font-bold text-gray-800">Intelligent Travel Planner</h1>
+        </div>
+        <p class="text-gray-600">Powered by AI - Create your perfect budget-conscious itinerary</p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl p-8 mb-6">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Plan Your Trip</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label class="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+              <i data-lucide="map-pin" style="width:16px;height:16px"></i>
+              Destination *
+            </label>
+            <input id="destination" type="text" placeholder="Paris, Tokyo, New York..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+          </div>
+
+          <div>
+            <label class="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+              <i data-lucide="dollar-sign" style="width:16px;height:16px"></i>
+              Max Budget (USD) *
+            </label>
+            <input id="maxBudget" type="number" placeholder="1000" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+          </div>
+
+          <div>
+            <label class="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+              <i data-lucide="clock" style="width:16px;height:16px"></i>
+              Number of Days *
+            </label>
+            <input id="maxDays" type="number" placeholder="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+          </div>
+
+          <div>
+            <label class="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+              <i data-lucide="calendar" style="width:16px;height:16px"></i>
+              Start Date *
+            </label>
+            <input id="startDate" type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+          </div>
+
+          <div>
+            <label class="text-sm font-medium text-gray-700 mb-2 block">Preferred Activities</label>
+            <input id="preferredActivities" type="text" placeholder="sightseeing, food, museums..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+          </div>
+
+          <div>
+            <label class="text-sm font-medium text-gray-700 mb-2 block">Excluded Activities</label>
+            <input id="excludedActivities" type="text" placeholder="nightlife, shopping..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+          </div>
+        </div>
+
+        <div id="error" class="mt-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 hidden"></div>
+
+        <button id="generateBtn" class="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed">Generate Itinerary</button>
+      </div>
+
+      <div id="resultsContainer"></div>
+    </div>
+
+    <script>
+      lucide.createIcons();
+
+      const qs = (sel) => document.querySelector(sel);
+      const qsa = (sel) => Array.from(document.querySelectorAll(sel));
+
+      const state = {
+        formData: {},
+        itinerary: null,
+        scenarios: []
+      };
+
+      const showError = (msg) => {
+        const el = qs('#error');
+        if (!msg) { el.classList.add('hidden'); el.textContent = ''; return; }
+        el.classList.remove('hidden'); el.textContent = msg;
+      };
+
+      const readForm = () => {
+        return {
+          destination: qs('#destination').value.trim(),
+          maxBudget: Number(qs('#maxBudget').value) || 0,
+          maxDays: Number(qs('#maxDays').value) || 0,
+          startDate: qs('#startDate').value,
+          preferredActivities: qs('#preferredActivities').value.trim(),
+          excludedActivities: qs('#excludedActivities').value.trim()
+        };
+      };
+
+      const generateSampleItinerary = (form) => {
+        const days = Math.max(1, form.maxDays);
+        const perDayBase = Math.max(50, Math.round((form.maxBudget || 1000) / days * 0.4));
+        const itinerary = [];
+        for (let i = 1; i <= days; i++) {
+          const date = new Date(form.startDate);
+          date.setDate(date.getDate() + i - 1);
+          itinerary.push({
+            day: i,
+            date: date.toISOString().slice(0,10),
+            activities: [
+              { name: `${form.destination} Highlights Tour`, cost: perDayBase, duration: '3 hours', category: 'sightseeing' }
+            ],
+            accommodation: { name: 'Comfort Hotel', cost: Math.round(perDayBase * 1.5) },
+            meals: { breakfast: 10, lunch: 15, dinner: 25 },
+            transportation: 10
+          });
+        }
+
+        const totalCost = itinerary.reduce((s,d)=> s + d.accommodation.cost + d.activities.reduce((a,b)=>a+b.cost,0) + d.meals.breakfast + d.meals.lunch + d.meals.dinner + d.transportation, 0);
+        return { itinerary, totalCost, summary: `A ${days}-day sample itinerary for ${form.destination}.` };
+      };
+
+      const renderResults = (itineraryObj, form) => {
+        const container = qs('#resultsContainer');
+        container.innerHTML = '';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'bg-white rounded-2xl shadow-xl p-8 mb-6';
+
+        // Header with export buttons
+        const header = document.createElement('div');
+        header.className = 'flex justify-between items-start mb-6';
+        header.innerHTML = `
+          <div>
+            <h2 class="text-2xl font-semibold text-gray-800 mb-2">Your Itinerary</h2>
+            <p class="text-gray-600">${escapeHtml(itineraryObj.summary)}</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="exportJsonBtn" class="p-2 bg-indigo-100 hover:bg-indigo-200 rounded-lg transition-colors" title="Export JSON">Export JSON</button>
+            <button id="exportMdBtn" class="p-2 bg-indigo-100 hover:bg-indigo-200 rounded-lg transition-colors" title="Export Markdown">Export Markdown</button>
+          </div>
+        `;
+        wrapper.appendChild(header);
+
+        // Stats
+        const stats = document.createElement('div');
+        stats.className = 'grid md:grid-cols-3 gap-4 mb-6';
+        stats.innerHTML = `
+          <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-xl">
+            <div class="text-sm text-gray-600 mb-1">Total Cost</div>
+            <div class="text-2xl font-bold text-blue-700">$${itineraryObj.totalCost}</div>
+            <div class="text-xs text-gray-500">of $${form.maxBudget}</div>
+          </div>
+          <div class="bg-gradient-to-br from-green-50 to-green-100 p-4 rounded-xl">
+            <div class="text-sm text-gray-600 mb-1">Budget Used</div>
+            <div class="text-2xl font-bold text-green-700">${((itineraryObj.totalCost / (form.maxBudget||1)) * 100).toFixed(1)}%</div>
+          </div>
+          <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-4 rounded-xl">
+            <div class="text-sm text-gray-600 mb-1">Remaining</div>
+            <div class="text-2xl font-bold text-purple-700">$${(form.maxBudget - itineraryObj.totalCost).toFixed(2)}</div>
+          </div>
+        `;
+        wrapper.appendChild(stats);
+
+        // Days
+        const daysWrapper = document.createElement('div');
+        daysWrapper.className = 'space-y-4';
+        itineraryObj.itinerary.forEach(day => {
+          const dayCard = document.createElement('div');
+          dayCard.className = 'border border-gray-200 rounded-xl p-6 hover:shadow-md transition-shadow';
+          dayCard.innerHTML = `
+            <div class="flex justify-between items-center mb-4">
+              <h3 class="text-xl font-semibold text-gray-800">Day ${day.day}</h3>
+              <span class="text-sm text-gray-500">${day.date}</span>
+            </div>
+            <div class="space-y-3 mb-4">
+              ${day.activities.map(act => `
+                <div class="flex justify-between items-start bg-gray-50 p-3 rounded-lg">
+                  <div>
+                    <div class="font-medium text-gray-800">${escapeHtml(act.name)}</div>
+                    <div class="text-sm text-gray-500">${escapeHtml(act.duration)} • ${escapeHtml(act.category)}</div>
+                  </div>
+                  <span class="text-indigo-600 font-semibold">$${act.cost}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div class="bg-amber-50 p-2 rounded">
+                <span class="text-gray-600">Accommodation:</span>
+                <span class="font-medium ml-2">$${day.accommodation.cost}</span>
+              </div>
+              <div class="bg-orange-50 p-2 rounded">
+                <span class="text-gray-600">Transportation:</span>
+                <span class="font-medium ml-2">$${day.transportation}</span>
+              </div>
+              <div class="bg-green-50 p-2 rounded col-span-2">
+                <span class="text-gray-600">Meals:</span>
+                <span class="font-medium ml-2">B: $${day.meals.breakfast} | L: $${day.meals.lunch} | D: $${day.meals.dinner}</span>
+              </div>
+            </div>
+          `;
+          daysWrapper.appendChild(dayCard);
+        });
+        wrapper.appendChild(daysWrapper);
+
+        container.appendChild(wrapper);
+
+        // Attach export handlers
+        qs('#exportJsonBtn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify({ ...form, ...itineraryObj }, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `itinerary_${(form.destination||'trip').replace(/\s/g,'_')}.json`;
+          a.click();
+        });
+
+        qs('#exportMdBtn').addEventListener('click', () => {
+          let md = `# ${form.destination} Travel Itinerary\n\n`;
+          md += `**Budget:** $${itineraryObj.totalCost} / $${form.maxBudget}\n`;
+          md += `**Duration:** ${form.maxDays} days\n`;
+          md += `**Start Date:** ${form.startDate}\n\n`;
+          md += `## Summary\n${itineraryObj.summary}\n\n`;
+          itineraryObj.itinerary.forEach(day => {
+            md += `## Day ${day.day} - ${day.date}\n\n`;
+            day.activities.forEach(act => {
+              md += `- **${act.name}** ($${act.cost}) - ${act.duration}\n`;
+            });
+            md += `\n**Accommodation:** ${day.accommodation.name} - $${day.accommodation.cost}\n`;
+            md += `**Meals:** B: $${day.meals.breakfast}, L: $${day.meals.lunch}, D: $${day.meals.dinner}\n`;
+            md += `**Transportation:** $${day.transportation}\n\n`;
+          });
+          const blob = new Blob([md], { type: 'text/markdown' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `itinerary_${(form.destination||'trip').replace(/\s/g,'_')}.md`;
+          a.click();
+        });
+      };
+
+      const escapeHtml = (str) => String(str || '').replace(/[&"'<>]/g, (s) => ({'&':'&amp;','"':'&quot;','"':'&quot;','<':'&lt;','>':'&gt;'}[s]));
+
+      qs('#generateBtn').addEventListener('click', () => {
+        const form = readForm();
+        if (!form.destination || !form.maxBudget || !form.maxDays || !form.startDate) {
+          showError('Please fill in all required fields');
+          return;
+        }
+        showError('');
+        const btn = qs('#generateBtn');
+        btn.disabled = true;
+        btn.textContent = 'Generating Itinerary...';
+
+        setTimeout(() => {
+          const result = generateSampleItinerary(form);
+          state.itinerary = result;
+          renderResults(result, form);
+          btn.disabled = false;
+          btn.textContent = 'Generate Itinerary';
+        }, 900);
+      });
+    </script>
+  </body>
+</html>
